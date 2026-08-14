@@ -1,0 +1,23 @@
+# 统一配置文件示例
+pipeline:
+  steps:
+    - build
+    - test
+    - deploy
+
+test:
+  suites:
+    - api
+    - ui
+    - integration
+
+chaos:
+  experiments:
+    - pod-delete
+    - network-latency
+
+benchmark:
+  profiles:
+    - cpu
+    - memory
+    - disk
